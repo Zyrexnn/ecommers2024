@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santech Creative - Pembayaran</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom active state for navigation links */
+        .active-nav {
+            font-weight: bold;
+            color: #ffffff; /* Or any color to signify active */
+            /* text-decoration: underline; */
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-100">
+    <nav class="bg-blue-900 text-white p-4 flex justify-between items-center">
+        <div class="flex items-center">
+            <img src="https://via.placeholder.com/40?text=SANTECH" alt="SANTECH Logo" class="mr-2">
+            <span class="text-xl font-bold">SANTECH CREATIVE</span>
+        </div>
+        <div class="hidden md:flex space-x-4">
+            <a href="index.html" id="nav-home" class="nav-link hover:text-gray-300">Home</a>
+            <a href="homepage.html" id="nav-categories" class="nav-link hover:text-gray-300">Categories</a>
+            <a href="#" class="nav-link hover:text-gray-300">Contact Us</a>
+            <a href="#" class="nav-link hover:text-gray-300">Blog</a>
+            <a href="cart.html" id="nav-cart" class="nav-link hover:text-gray-300">Keranjang <span id="cart-count">(0)</span></a>
+        </div>
+        <div id="auth-links" class="hidden md:flex space-x-4">
+            <a href="login.html" id="nav-login" class="nav-link hover:text-gray-300">Login</a>
+            <a href="register.html" id="nav-register" class="nav-link hover:text-gray-300">Register</a>
+        </div>
+        <div id="user-links" class="hidden md:flex space-x-4">
+            <span class="text-gray-300">Halo, <span id="user-profile-name"></span>!</span>
+            <a href="profile.html" id="nav-profile" class="nav-link hover:text-gray-300">Profile</a>
+            <a href="#" data-action="logout" class="nav-link hover:text-gray-300">Logout</a>
+        </div>
+
+        <div class="md:hidden">
+            <button id="hamburger" class="text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-blue-800 text-white p-4 space-y-2">
+        <a href="index.html" id="nav-home-mobile" class="nav-link block hover:text-gray-300">Home</a>
+        <a href="homepage.html" id="nav-categories-mobile" class="nav-link block hover:text-gray-300">Categories</a>
+        <a href="#" class="nav-link block hover:text-gray-300">Contact Us</a>
+        <a href="#" class="nav-link block hover:text-gray-300">Blog</a>
+        <a href="cart.html" id="nav-cart-mobile" class="nav-link block hover:text-gray-300">Keranjang <span id="cart-count-mobile">(0)</span></a>
+        <hr class="border-t border-gray-700 my-2">
+        <div id="auth-links-mobile">
+            <a href="login.html" id="nav-login-mobile" class="nav-link block hover:text-gray-300">Login</a>
+            <a href="register.html" id="nav-register-mobile" class="nav-link block hover:text-gray-300">Register</a>
+        </div>
+        <div id="user-links-mobile" class="hidden">
+            <span class="text-gray-300 block">Halo, <span id="user-profile-name-mobile"></span>!</span>
+            <a href="profile.html" id="nav-profile-mobile" class="nav-link block hover:text-gray-300">Profile</a>
+            <a href="#" data-action="logout" class="nav-link block hover:text-gray-300">Logout</a>
+        </div>
+    </div>
+
+    <section class="py-10 px-4">
+        <div class="max-w-4xl mx-auto bg-white p-6 rounded-lg shadow">
+            <h2 class="text-2xl font-bold mb-4">Informasi Pembayaran</h2>
+            <form id="checkout-form" class="space-y-4">
+                <div>
+                    <label for="name" class="block text-gray-700">Nama Lengkap:</label>
+                    <input type="text" id="name" class="w-full p-2 border border-gray-300 rounded" required>
+                </div>
+                <div>
+                    <label for="address" class="block text-gray-700">Alamat Pengiriman:</label>
+                    <textarea id="address" rows="3" class="w-full p-2 border border-gray-300 rounded" required></textarea>
+                </div>
+                <div>
+                    <label for="phone" class="block text-gray-700">Nomor Telepon:</label>
+                    <input type="tel" id="phone" class="w-full p-2 border border-gray-300 rounded" required>
+                </div>
+                <div>
+                    <label for="payment-method" class="block text-gray-700">Metode Pembayaran:</label>
+                    <select id="payment-method" class="w-full p-2 border border-gray-300 rounded" required>
+                        <option value="">Pilih Metode</option>
+                        <option value="bank-transfer">Transfer Bank</option>
+                        <option value="credit-card">Kartu Kredit</option>
+                        <option value="e-wallet">E-Wallet</option>
+                    </select>
+                </div>
+                <div class="text-right mt-6">
+                    <p class="text-lg font-semibold">Total Pesanan: <span id="checkout-total">Rp 0.00</span></p>
+                    <button type="submit" class="mt-4 bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600">Konfirmasi Pesanan</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-gray-800 text-white py-6 px-4 text-center">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Categories</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-400 hover:text-white">Electronics</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Clothing</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Accessories</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Products</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-400 hover:text-white">Gaming Gear</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Peripherals</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Accessories</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Products</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-400 hover:text-white">Gaming Gear</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Peripherals</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Accessories</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Legal</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-400 hover:text-white">Terms</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Privacy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center mt-8">
+            <p class="text-gray-400">© 2025 SANTECH CREATIVE. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script src="script.js"></script>
+    <script src="ui.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkoutForm = document.getElementById('checkout-form');
+            const checkoutTotalElement = document.getElementById('checkout-total');
+            const cartData = JSON.parse(localStorage.getItem('cart')) || [];
+
+            let subtotal = cartData.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            checkoutTotalElement.textContent = `Rp ${subtotal.toLocaleString('id-ID')}.00`;
+
+            checkoutForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                alert('Pesanan Anda berhasil dikonfirmasi! Terima kasih telah berbelanja.');
+                clearCart(); // Clear the cart after successful checkout (this function is in cart.js)
+                window.location.href = 'index.html'; // Redirect to home or order confirmation page
+            });
+        });
+    </script>
+</body>
+</html>

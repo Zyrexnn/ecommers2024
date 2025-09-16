@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santech Creative - Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom active state for navigation links */
+        .active-nav {
+            font-weight: bold;
+            color: #ffffff; /* Or any color to signify active */
+            /* text-decoration: underline; */
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-100">
+    <nav class="bg-blue-900 text-white p-4 flex justify-between items-center">
+        <div class="flex items-center">
+            <span class="text-xl font-bold">SANTECH CREATIVE</span>
+        </div>
+        <div class="hidden md:flex space-x-4">
+            <a href="index.html" id="nav-home" class="nav-link hover:text-gray-300">Home</a>
+            <a href="homepage.html" id="nav-categories" class="nav-link hover:text-gray-300">Categories</a>
+            <a href="#" class="nav-link hover:text-gray-300">Contact Us</a>
+            <a href="#" class="nav-link hover:text-gray-300">Blog</a>
+            <a href="cart.html" id="nav-cart" class="nav-link hover:text-gray-300">Keranjang <span id="cart-count">(0)</span></a>
+        </div>
+        <div id="auth-links" class="hidden md:flex space-x-4">
+            <a href="login.html" id="nav-login" class="nav-link hover:text-gray-300">Login</a>
+            <a href="register.html" id="nav-register" class="nav-link hover:text-gray-300">Register</a>
+        </div>      
+        <div id="user-links" class="hidden md:flex space-x-4">
+            <span class="text-gray-300">Halo, <span id="user-profile-name"></span>!</span>
+            <a href="profile.html" id="nav-profile" class="nav-link hover:text-gray-300">Profile</a>
+            <a href="#" data-action="logout" class="nav-link hover:text-gray-300">Logout</a>
+        </div>
+
+        <div class="md:hidden">
+            <button id="hamburger" class="text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-blue-800 text-white p-4 space-y-2">
+        <a href="index.html" id="nav-home-mobile" class="nav-link block hover:text-gray-300">Home</a>
+        <a href="homepage.html" id="nav-categories-mobile" class="nav-link block hover:text-gray-300">Categories</a>
+        <a href="#" class="nav-link block hover:text-gray-300">Contact Us</a>
+        <a href="#" class="nav-link block hover:text-gray-300">Blog</a>
+        <a href="cart.html" id="nav-cart-mobile" class="nav-link block hover:text-gray-300">Keranjang <span id="cart-count-mobile">(0)</span></a>
+        <hr class="border-t border-gray-700 my-2">
+        <div id="auth-links-mobile">
+            <a href="login.html" id="nav-login-mobile" class="nav-link block hover:text-gray-300">Login</a>
+            <a href="register.html" id="nav-register-mobile" class="nav-link block hover:text-gray-300">Register</a>
+        </div>
+        <div id="user-links-mobile" class="hidden">
+            <span class="text-gray-300 block">Halo, <span id="user-profile-name-mobile"></span>!</span>
+            <a href="profile.html" id="nav-profile-mobile" class="nav-link block hover:text-gray-300">Profile</a>
+            <a href="#" data-action="logout" class="nav-link block hover:text-gray-300">Logout</a>
+        </div>
+    </div>
+
+    <section class="flex items-center justify-center min-h-[calc(100vh-160px)] px-4">
+        <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+            <h2 class="text-2xl font-bold text-center mb-6">Profil Pengguna</h2>
+            <div class="flex justify-center mb-6">
+                <img id="profile-pic-preview" src="https://via.placeholder.com/150?text=Profil" alt="Profile Picture" class="rounded-full w-32 h-32 object-cover border-4 border-blue-500">
+            </div>
+            <form id="profile-form">
+                <div class="mb-4">
+                    <label for="name" class="block text-gray-700 text-sm font-bold mb-2">Nama:</label>
+                    <input type="text" id="name" name="name" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                </div>
+                <div class="mb-4">
+                    <label for="email" class="block text-gray-700 text-sm font-bold mb-2">Email:</label>
+                    <input type="email" id="email" name="email" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" readonly>
+                </div>
+                <div class="mb-6">
+                    <label for="profile-pic" class="block text-gray-700 text-sm font-bold mb-2">URL Foto Profil:</label>
+                    <input type="text" id="profile-pic" name="profile-pic" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                </div>
+                <div class="flex items-center justify-between">
+                    <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                        Simpan Perubahan
+                    </button>
+                    <a href="#" data-action="logout" class="inline-block align-baseline font-bold text-sm text-red-500 hover:text-red-800">
+                        Logout
+                    </a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-gray-800 text-white py-6 px-4 text-center">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Categories</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-400 hover:text-white">Electronics</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Clothing</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Accessories</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Products</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-400 hover:text-white">Gaming Gear</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Peripherals</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Accessories</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Products</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-400 hover:text-white">Gaming Gear</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Peripherals</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Accessories</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Legal</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-400 hover:text-white">Terms</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Privacy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center mt-8">
+            <p class="text-gray-400">© 2025 SANTECH CREATIVE. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script src="script.js"></script>
+    <script src="ui.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = auth.user; // Get user from auth.js
+            const profileForm = document.getElementById('profile-form');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const profilePicInput = document.getElementById('profile-pic');
+            const profilePicPreview = document.getElementById('profile-pic-preview');
+
+            if (user) {
+                nameInput.value = user.name || '';
+                emailInput.value = user.email || '';
+                profilePicInput.value = user.profilePic || '';
+                if (user.profilePic) {
+                    profilePicPreview.src = user.profilePic;
+                }
+            } else {
+                // Redirect to login if not logged in
+                window.location.href = 'login.html';
+                return;
+            }
+
+            profileForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const newName = nameInput.value;
+                const newProfilePic = profilePicInput.value;
+                auth.updateProfile(newName, newProfilePic);
+                if (newProfilePic) {
+                    profilePicPreview.src = newProfilePic;
+                }
+            });
+
+            // Update profile picture preview on input change
+            profilePicInput.addEventListener('input', () => {
+                if (profilePicInput.value) {
+                    profilePicPreview.src = profilePicInput.value;
+                } else {
+                    profilePicPreview.src = 'https://via.placeholder.com/150?text=Profil'; // Default placeholder
+                }
+            });
+        });
+    </script>
+</body>
+</html>
